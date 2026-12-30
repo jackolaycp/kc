@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Покер для своих</title>
+<meta name="description" content="Закрытый круг, честная игра и интересные соперники.">
+<meta name="theme-color" content="#0b1730">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Prata&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4523376597903291');
+fbq('track','PageView');
+</script>
+
+<style>
+:root{
+  --night:#0b1730;
+  --blue:#142a52;
+  --line:#33496f;
+  --text:#eef2fa;
+  --muted:#adbad3;
+  --copper:#dc9066;
+  --copper-light:#e9a57f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{background:var(--night);-webkit-text-size-adjust:100%}
+
+body{
+  min-height:100vh;
+  min-height:100svh;
+  font-family:"Golos Text",system-ui,sans-serif;
+  color:var(--text);
+  background:var(--night);
+  -webkit-font-smoothing:antialiased;
+}
+
+main{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  min-height:100svh;
+  padding:96px 24px;
+  text-align:center;
+}
+
+/* Контур покерного стола */
+.table{
+  position:absolute;
+  inset:44px clamp(36px,6vw,110px);
+  border:1px solid var(--line);
+  border-radius:9999px;
+  background:radial-gradient(ellipse at center,var(--blue) 0%,rgba(20,42,82,0) 72%);
+}
+
+.seat{
+  position:absolute;
+  width:14px;
+  height:14px;
+  margin:-7px 0 0 -7px;
+  border:1px solid #5a719b;
+  border-radius:50%;
+  background:var(--night);
+}
+
+.s1{left:36%;top:0}
+.s2{left:64%;top:0}
+.s3{left:0;top:50%}
+.s4{left:100%;top:50%}
+.s5{display:none}
+
+.free{
+  left:50%;
+  top:100%;
+  border-color:var(--copper);
+  background:var(--copper);
+  box-shadow:0 0 0 7px var(--night),0 0 0 8px var(--copper);
+}
+
+.content{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+h1{
+  font-family:"Prata",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(46px,7vw,104px);
+  line-height:1.1;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+
+p{
+  max-width:30em;
+  margin-top:28px;
+  font-size:clamp(17px,1.5vw,21px);
+  line-height:1.5;
+  color:var(--muted);
+  text-wrap:balance;
+}
+
+.join{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:240px;
+  min-height:64px;
+  margin-top:44px;
+  padding:0 44px;
+  border-radius:999px;
+  background:var(--copper);
+  color:#0a1226;
+  font-size:18px;
+  font-weight:600;
+  text-decoration:none;
+  transition:background-color .2s ease;
+}
+
+.join:hover{background:var(--copper-light)}
+.join:active{transform:translateY(1px)}
+.join:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+
+@media (orientation:portrait){
+  .table{inset:32px 18px}
+  .s1{left:50%;top:0}
+  .s2{left:0;top:34%}
+  .s3{left:100%;top:34%}
+  .s4{left:0;top:66%}
+  .s5{display:block;left:100%;top:66%}
+  main{padding:110px 40px}
+}
+
+@media (max-height:480px){
+  .table{inset:20px 36px}
+  main{padding:40px 72px}
+  h1{font-size:40px}
+  p{margin-top:12px;font-size:16px}
+  .join{min-height:52px;margin-top:20px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .join{transition:none}
+}
+</style>
+</head>
+<body>
+
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4523376597903291&ev=PageView&noscript=1"></noscript>
+
+<main>
+  <div class="table" aria-hidden="true">
+    <span class="seat s1"></span>
+    <span class="seat s2"></span>
+    <span class="seat s3"></span>
+    <span class="seat s4"></span>
+    <span class="seat s5"></span>
+    <span class="seat free"></span>
+  </div>
+
+  <div class="content">
+    <h1>Покер для своих</h1>
+    <p>Закрытый круг, честная игра и интересные соперники.</p>
+    <a class="join" id="join" href="https://t.me/+dm8CamG_BfljODEy">Войти в круг</a>
+  </div>
+</main>
+
+<script>
+document.getElementById('join').addEventListener('click',function(){
+  if(window.fbq)fbq('track','Lead');
+});
+</script>
+
+</body>
+</html>
